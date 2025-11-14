@@ -28,13 +28,7 @@ PBT explores a space of generated inputs to find violations of properties, perfo
 
 ## PBT Runner Feedback-Guided metric
 
-Available strategies:
-- guidedByCoverage
-- guidedByExecutionTime
-- guidedByAllocatedMemory
-- guidedByScore
-- guidedByMethodsCalled
-- guidedByBytecodes
+TODO
 
 ## Schema's Example
 
