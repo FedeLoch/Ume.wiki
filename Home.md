@@ -4,6 +4,7 @@ Welcome to the documentation for **PBT**, a property-based testing framework for
 
 This wiki covers:
 - Getting Started
+- Property-Based Testing Concepts
 - Basic usages
 - Schema definition
 - Generators
