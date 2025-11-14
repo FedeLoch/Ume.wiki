@@ -3,8 +3,8 @@
 Welcome to the documentation for **PBT**, a property-based testing framework for the Pharo Smalltalk environment.
 
 This wiki covers:
-- Installation
-- Basic usage
+- Getting Started
+- Basic usages
 - Schema definition
 - Generators
 - API reference
