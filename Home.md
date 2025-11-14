@@ -1,1 +1,26 @@
-Welcome to the PBT wiki!
+# PBT – Property-Based Testing Framework for Pharo
+
+Welcome to the documentation for **PBT**, a property-based testing framework for the Pharo Smalltalk environment.
+
+This wiki covers:
+- Installation
+- Basic usage
+- Schema definition
+- Generators
+- API reference
+- Examples
+- Feedback-guided exploration
+- Performance metrics
+- Roadmap
+- Contributing
+
+---
+
+## 🚀 Quick Start
+
+```smalltalk
+Metacello new
+    baseline: 'PBT';
+    repository: 'github://FedeLoch/PBT:main';
+    onConflictUseIncoming;
+    load.
