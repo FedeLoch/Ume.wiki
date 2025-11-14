@@ -1,8 +1,4 @@
-How PBT Works
-
 PBT explores a space of generated inputs to find violations of properties, performance anomalies, or coverage gaps.
-
----
 
 ## Internal Workflow
 
@@ -17,8 +13,6 @@ PBT explores a space of generated inputs to find violations of properties, perfo
    - Custom score (if defined)
 5. Apply guided search if enabled
 6. Collect results in a `PBTResult`
-
----
 
 ## Schema Structure
 
