@@ -24,3 +24,8 @@ Metacello new
     repository: 'github://FedeLoch/PBT:main';
     onConflictUseIncoming;
     load.
+
+PBTRunner test: SmallInteger >> #+ from: schema
+```
+
+See [[Getting Started]] for a complete introduction.
