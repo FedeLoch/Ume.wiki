@@ -1,10 +1,10 @@
-# ⚡ Low-Cost Instrumentation API
+# Low-Cost Instrumentation API
 
 PBT is designed to be efficient. While deep instrumentation provides the most data, it can significantly slow down the fuzzing loop. The **Low-Cost API** allows you to balance visibility and performance by controlling the scope and overhead of the instrumentation.
 
 ---
 
-## 🎯 The "Low-Cost" Philosophy
+## The "Low-Cost" Philosophy
 
 The goal of the low-cost API is to provide enough feedback for the fuzzer to explore the search space without paying the price of full system profiling. This is achieved through three main strategies:
 
@@ -14,7 +14,7 @@ The goal of the low-cost API is to provide enough feedback for the fuzzer to exp
 
 ---
 
-## 🛠 Using the API
+## Using the API
 
 ### 1. Restricted Scope (`withLowCost`)
 By default, some PBT configurations attempt to instrument all reachable methods. You can force PBT to only instrument the **target method** itself to minimize overhead.
@@ -35,7 +35,7 @@ MyClass >> helperMethod
 PBT will automatically skip these methods during the instrumentation phase.
 
 ### 3. Progressive Instrumentation Levels
-`PBTRunner` provides different levels of reachability analysis to find methods to instrument:
+`PBTRunner` provides different levels of reachability analysis to find instrument methods:
 
 - **Target Only** (`withLowCost`): Only the entry point.
 - **Direct Calls**: Methods directly called by the target.
@@ -44,7 +44,7 @@ PBT will automatically skip these methods during the instrumentation phase.
 
 ---
 
-## 🧪 Measuring the Overhead
+## Measuring the Overhead
 
 You can compare the impact of instrumentation using the `PBTResult` timings. If the fuzzing loop becomes too slow (low "cases per second"), consider switching to a lower-cost instrumentation mode.
 
@@ -59,7 +59,7 @@ Transcript show: 'Low-cost cases: ', res2 tests size asString; cr.
 
 ---
 
-## 🧩 Advanced: Custom Evaluators
+## Custom Evaluators
 
 For total control, you can configure the `PBTEvaluator` with specific profilers:
 
