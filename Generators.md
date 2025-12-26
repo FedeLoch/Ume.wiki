@@ -1,10 +1,10 @@
-# 🧪 PBT Generators
+# PBT Generators
 
 Generators are the heart of PBT. They define how test cases are created and how the framework "learns" from previous executions to explore the most interesting parts of the input space.
 
 ---
 
-## 🏗 Base Class: `PBTGenerator`
+## Base Class: `PBTGenerator`
 
 All generators inherit from `PBTGenerator`. The two core methods every generator must implement (or inherit) are:
 - `gen: aConstraint`: Produces a new value.
@@ -12,7 +12,7 @@ All generators inherit from `PBTGenerator`. The two core methods every generator
 
 ---
 
-## 📦 Core Generators
+## Core Generators
 
 ### 1. `PBTConstantGenerator`
 The simplest generator. It always returns the same value.
@@ -52,7 +52,7 @@ gen := PBTGenerator do: [ :props :feedback | 100 atRandom ].
 
 ---
 
-## 🏛 Object Generators
+## Object Generators
 
 ### 1. `PBTObjectGenerator`
 Designed to instantiate and populate Pharo objects.
@@ -77,7 +77,7 @@ gen := PBTObjectGrammarGenerator from: JSONGrammar new.
 
 ---
 
-## 📈 Search & Feedback Generators
+## Feedback Generators
 
 ### 1. `PBTHillClimbingGenerator`
 Implements a basic local search.
@@ -120,7 +120,7 @@ gen := PBTCorpusWithMutationsGenerator new
 
 ---
 
-## 🌳 Grammar-Based Generators
+## Grammar-Based Generators
 
 Grammar generators produce strings that strictly follow a BNF-style grammar.
 
@@ -157,7 +157,7 @@ gen := PBTGrammarSdGenGenerator from: JSONGrammar new.
 
 ---
 
-## 🔧 Selection Heuristics (for Corpus)
+## Corpus Heuristic Selection
 
 When using `PBTCorpusWithMutationsGenerator`, you can choose how seeds are picked:
 - **`PBTPickBestElementDifferenceHeuristic`**: Favors seeds that are structurally different.
