@@ -1,4 +1,4 @@
-# 🚀 Examples
+# Examples
 
 This document provides a collection of examples to help you understand how to use PBT in different scenarios, from simple properties to advanced performance fuzzing.
 
