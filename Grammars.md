@@ -1,10 +1,10 @@
-# 📜 Defining Custom Grammars in PBT
+# Defining Grammars for PBT
 
-PBT uses a powerful, [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `PBTGrammarGenerator` or `PBTGrammarMCTSGenerator`) to produce structurally valid inputs.
+PBT uses [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `PBTGrammarGenerator` or `PBTGrammarMCTSGenerator`) to produce structurally valid inputs.
 
 ---
 
-## 🏗 Basic Structure
+## Basic Structure
 
 To define a new grammar, you must create a subclass of `GncGrammar` and implement the `defineGrammar` method.
 
@@ -66,7 +66,7 @@ MyLispGrammar >> defineGrammar
 
 ---
 
-## 💎 Advanced Features
+## Advanced Features
 
 ### Handling Quotes and Special Characters
 Since the DSL uses Smalltalk syntax, some characters need special handling:
@@ -81,7 +81,7 @@ ntLetter --> ($a - $z) | ($A - $Z) | $_ | $-.
 
 ---
 
-## 🚀 Using Your Grammar
+## Using the Grammar
 
 Once defined, you can use your grammar in any grammar-based generator:
 
@@ -95,7 +95,7 @@ generator gen: nil. "Result: '(foo (bar 123))'"
 
 ---
 
-## 🍱 Real World: JSON Grammar Snippet
+## Real World: JSON Grammar Snippet
 
 Here is how the core `JSONGrammar` implements objects and arrays:
 
