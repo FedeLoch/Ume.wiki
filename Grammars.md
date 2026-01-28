@@ -1,6 +1,6 @@
-# Defining Grammars for PBT
+# Defining Grammars for Ume
 
-PBT uses [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `PBTGrammarGenerator` or `PBTGrammarMCTSGenerator`) to produce structurally valid inputs.
+Ume uses [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `PBTGrammarGenerator` or `PBTGrammarMCTSGenerator`) to produce structurally valid inputs.
 
 ---
 
