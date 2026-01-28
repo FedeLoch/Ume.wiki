@@ -1,6 +1,6 @@
 # Performance Analysis & Charts
 
-PBT provides built-in tools to visualize the progress of your fuzzer and identify performance outliers. It uses **Roassal** for in-Pharo live charts and a **Python integration** for advanced convergence analysis.
+Ume provides built-in tools to visualize the progress of your fuzzer and identify performance outliers. It uses **Roassal** for in-Pharo live charts and a **Python integration** for advanced convergence analysis.
 
 ---
 
@@ -32,7 +32,7 @@ result plotByScore open.
 
 ## Advanced Analysis: Heatmap of Discoveries
 
-For research or long-running fuzzing campaigns, PBT includes a Python script (`plot_pbt_results.py`) that aggregates multiple runs to visualize the **Discovery Heatmap**.
+For research or long-running fuzzing campaigns, Ume includes a Python script (`plot_pbt_results.py`) that aggregates multiple runs to visualize the **Discovery Heatmap**.
 
 ### Features:
 - **Best Discovery Accumulation**: Plots the "best case found so far" for each iteration.
