@@ -1,6 +1,6 @@
 # Low-Cost Instrumentation API
 
-PBT is designed to be efficient. While deep instrumentation provides the most data, it can significantly slow down the fuzzing loop. The **Low-Cost API** allows you to balance visibility and performance by controlling the scope and overhead of the instrumentation.
+Ume is designed to be efficient. While deep instrumentation provides the most data, it can significantly slow down the fuzzing loop. The **Low-Cost API** allows you to balance visibility and performance by controlling the scope and overhead of the instrumentation.
 
 ---
 
@@ -17,7 +17,7 @@ The goal of the low-cost API is to provide enough feedback for the fuzzer to exp
 ## Using the API
 
 ### 1. Restricted Scope (`withLowCost`)
-By default, some PBT configurations attempt to instrument all reachable methods. You can force PBT to only instrument the **target method** itself to minimize overhead.
+By default, some Ume configurations attempt to instrument all reachable methods. You can force Ume to only instrument the **target method** itself to minimize overhead.
 
 ```smalltalk
 runner := PBTRunner test: MyClass >> #myDeepMethod from: schema.
@@ -32,7 +32,7 @@ MyClass >> helperMethod
     <noInstrumentation>
     ^ someComplexLogic
 ```
-PBT will automatically skip these methods during the instrumentation phase.
+Ume will automatically skip these methods during the instrumentation phase.
 
 ### 3. Progressive Instrumentation Levels
 `PBTRunner` provides different levels of reachability analysis to find instrument methods:
