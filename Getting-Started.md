@@ -2,7 +2,7 @@
 
 ## Installation
 
-Load PBT into Pharo:
+Load Ume into Pharo:
 
 ```Smalltalk
 Metacello new
@@ -14,7 +14,7 @@ Metacello new
 
 ## Basic Concepts
 
-A PBT test requires:
+A Ume test requires:
 - A receiver constraint (how to generate the object that receives the message)
 - A list of argument constraints
 - An assert block checking the property
