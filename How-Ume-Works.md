@@ -1,4 +1,4 @@
-PBT explores a space of generated inputs to find violations of properties, performance anomalies, or coverage gaps.
+Ume explores a space of generated inputs to find violations of properties, performance anomalies, or coverage gaps.
 
 ## Internal Workflow
 
@@ -20,13 +20,13 @@ PBT explores a space of generated inputs to find violations of properties, perfo
 
 - Argument Constraints: Array of constraint generators, one per argument.
 
-- Assert Block: The Assertion block will be used to verify if a generated PBT case passes the properties.
+- Assert Block: The Assertion block will be used to verify if a generated Ume case passes the properties.
 
 ```smalltalk
 [:receiver :arguments :result | ... ]
 ```
 
-## PBT Runner Feedback-Guided metric
+## Ume Runner Feedback-Guided metric
 
 TODO
 
