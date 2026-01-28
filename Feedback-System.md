@@ -1,6 +1,6 @@
 # The Feedback System
 
-PBT is a "Guided Fuzzer." This means it doesn't just generate random inputs; it observes the execution of each test case and uses that information to decide which inputs are "interesting" and should be used as parents for future mutations.
+Ume is a "Guided Fuzzer." This means it doesn't just generate random inputs; it observes the execution of each test case and uses that information to decide which inputs are "interesting" and should be used as parents for future mutations.
 
 ---
 
@@ -17,7 +17,7 @@ The system is centered around the **`PBTFeedbackEvaluator`**, which acts as a gl
 
 ## 📊 The Table System
 
-The fuzzer maintains internal **Scoreboards** (Dictionares) for different metrics. When a test case runs, the evaluator checks if it "conquered" any key in the table.
+The fuzzer maintains internal **Scoreboards** (Dictionaries) for different metrics. When a test case runs, the evaluator checks if it "conquered" any key in the table.
 
 ### 1. How a "Discovery" is Triggered
 1.  A test case $C$ is executed.
