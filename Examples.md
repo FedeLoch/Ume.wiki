@@ -1,6 +1,6 @@
 # Examples
 
-This document provides a collection of examples to help you understand how to use PBT in different scenarios, from simple properties to advanced performance fuzzing.
+This document provides a collection of examples to help you understand how to use Ume in different scenarios, from simple properties to advanced performance fuzzing.
 
 ---
 
@@ -118,7 +118,7 @@ runner run.
 
 ## Example 5: Regression Testing with `PBTUnitTest`
 
-PBT can automatically install discovered "top cases" as standard Pharo unit tests.
+Ume can automatically install discovered "top cases" as standard Pharo unit tests.
 
 1.  **Inherit** from `PBTUnitTest`.
 2.  **Define** your generators and target.
@@ -135,4 +135,4 @@ MyParserTest >> generateTests [
     super generateTests: 10 minutes
 ]
 ```
-After the run, PBT will add methods like `test_12345` with the problematic inputs to your class, which you can then commit to your repository.
+After the run, Ume will add methods like `test_12345` with the problematic inputs to your class, which you can then commit to your repository.
