@@ -1,6 +1,6 @@
-# PBT – Property-Based Testing Framework for Pharo
+# Ume – Property-Based Testing Framework for Pharo
 
-Welcome to the documentation for **PBT**, a property-based testing framework for the Pharo Smalltalk environment.
+Welcome to the documentation for **Ume**, a property-based testing framework for the Pharo Smalltalk environment.
 
 This wiki covers:
 - Getting Started
