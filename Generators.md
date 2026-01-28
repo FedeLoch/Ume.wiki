@@ -1,6 +1,6 @@
-# PBT Generators
+# Ume Generators
 
-Generators are the heart of PBT. They define how test cases are created and how the framework "learns" from previous executions to explore the most interesting parts of the input space.
+Generators are the heart of Ume. They define how test cases are created and how the framework "learns" from previous executions to explore the most interesting parts of the input space.
 
 ---
 
