@@ -1,6 +1,6 @@
 # Defining Grammars for Ume
 
-Ume uses [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `PBTGrammarGenerator` or `PBTGrammarMCTSGenerator`) to produce structurally valid inputs.
+Ume uses [Gnocco](https://github.com/Alamvic/gnocco), a BNF-like Domain Specific Language embedded in Smalltalk to define grammars. These grammars are used by generators (like `UmeGrammarGenerator` or `UmeGrammarMCTSGenerator`) to produce structurally valid inputs.
 
 ---
 
@@ -87,7 +87,7 @@ Once defined, you can use your grammar in any grammar-based generator:
 
 ```smalltalk
 grammar := MyLispGrammar new.
-generator := PBTGrammarGenerator new grammar: grammar.
+generator := UmeGrammarGenerator new grammar: grammar.
 
 "Generate a random valid string"
 generator gen: nil. "Result: '(foo (bar 123))'"
@@ -117,4 +117,4 @@ JSONGrammar >> defineGrammar
 ```
 
 ---
-*Tip: Grammars are also used by the **PBTShrinker** to navigate the AST and perform structural reductions.*
+*Tip: Grammars are also used by the **UmeShrinker** to navigate the AST and perform structural reductions.*
