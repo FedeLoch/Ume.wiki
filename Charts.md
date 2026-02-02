@@ -6,7 +6,7 @@ Ume provides built-in tools to visualize the progress of your fuzzer and identif
 
 ## Live Charts
 
-The `PBTResult` object provides several methods for visualizing your data without leaving the Pharo environment.
+The `UmeResult` object provides several methods for visualizing your data without leaving the Pharo environment.
 
 ### 1. Execution Time Over Iterations
 See how the fuzzer discovers increasingly complex or "heavy" inputs over time.
@@ -23,7 +23,7 @@ result plotOutliers open.
 ```
 
 ### 3. Custom Scoring
-If you've defined a custom `score:` block in your `PBTSchema`, you can plot how the framework maximizes that score.
+If you've defined a custom `score:` block in your `UmeSchema`, you can plot how the framework maximizes that score.
 ```smalltalk
 result plotByScore open.
 ```
@@ -32,7 +32,7 @@ result plotByScore open.
 
 ## Advanced Analysis: Heatmap of Discoveries
 
-For research or long-running fuzzing campaigns, Ume includes a Python script (`plot_pbt_results.py`) that aggregates multiple runs to visualize the **Discovery Heatmap**.
+For research or long-running fuzzing campaigns, Ume includes a Python script (`plot_ume_results.py`) that aggregates multiple runs to visualize the **Discovery Heatmap**.
 
 ### Features:
 - **Best Discovery Accumulation**: Plots the "best case found so far" for each iteration.
@@ -61,13 +61,13 @@ result writeToFile: 'campaign_2024.ston'.
 
 ## Low-Cost API
 
-If you are building your own tools, you can access the raw performance data directly from a `PBTResult` or its `performanceResult` helper:
+If you are building your own tools, you can access the raw performance data directly from a `UmeResult` or its `performanceResult` helper:
 
 ```smalltalk
 perf := result performanceResult.
 perf maxTime.     "Worst case latency"
 perf averageTime. "Baseline latency"
-perf worstCase.   "The actual PBTTest object for the slowest case"
+perf worstCase.   "The actual UmeTest object for the slowest case"
 ```
 
 ---
