@@ -12,7 +12,7 @@ Ume explores a space of generated inputs to find violations of properties, perfo
    - Memory allocation
    - Custom score (if defined)
 5. Apply guided search if enabled
-6. Collect results in a `PBTResult`
+6. Collect results in a `UmeResult`
 
 ## Schema Structure
 
@@ -33,7 +33,7 @@ TODO
 ## Schema's Example
 
 ```Smalltalk
-schema := PBTSchema new
+schema := UmeSchema new
     receiverConstraint: receiver;
     argumentConstraints: argumentConstraints;
     assert: assert;
