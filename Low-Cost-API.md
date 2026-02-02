@@ -20,7 +20,7 @@ The goal of the low-cost API is to provide enough feedback for the fuzzer to exp
 By default, some Ume configurations attempt to instrument all reachable methods. You can force Ume to only instrument the **target method** itself to minimize overhead.
 
 ```smalltalk
-runner := PBTRunner test: MyClass >> #myDeepMethod from: schema.
+runner := UmeRunner test: MyClass >> #myDeepMethod from: schema.
 runner withLowCost. "Only #myDeepMethod will be instrumented"
 ```
 
@@ -35,7 +35,7 @@ MyClass >> helperMethod
 Ume will automatically skip these methods during the instrumentation phase.
 
 ### 3. Progressive Instrumentation Levels
-`PBTRunner` provides different levels of reachability analysis to find instrument methods:
+`UmeRunner` provides different levels of reachability analysis to find instrument methods:
 
 - **Target Only** (`withLowCost`): Only the entry point.
 - **Direct Calls**: Methods directly called by the target.
@@ -46,12 +46,12 @@ Ume will automatically skip these methods during the instrumentation phase.
 
 ## Measuring the Overhead
 
-You can compare the impact of instrumentation using the `PBTResult` timings. If the fuzzing loop becomes too slow (low "cases per second"), consider switching to a lower-cost instrumentation mode.
+You can compare the impact of instrumentation using the `UmeResult` timings. If the fuzzing loop becomes too slow (low "cases per second"), consider switching to a lower-cost instrumentation mode.
 
 ```smalltalk
 "Example: Comparing full package coverage vs low cost"
-res1 := PBTRunner testWithPackageCoverage: target from: schema for: 1 minute.
-res2 := PBTRunner test: target from: schema for: 1 minute. "Low cost by default"
+res1 := UmeRunner testWithPackageCoverage: target from: schema for: 1 minute.
+res2 := UmeRunner test: target from: schema for: 1 minute. "Low cost by default"
 
 Transcript show: 'Package cases: ', res1 tests size asString; cr.
 Transcript show: 'Low-cost cases: ', res2 tests size asString; cr.
@@ -61,13 +61,13 @@ Transcript show: 'Low-cost cases: ', res2 tests size asString; cr.
 
 ## Custom Evaluators
 
-For total control, you can configure the `PBTEvaluator` with specific profilers:
+For total control, you can configure the `UmeEvaluator` with specific profilers:
 
 ```smalltalk
-evaluator := PBTEvaluator new.
+evaluator := UmeEvaluator new.
 evaluator profilingByExecutionTime. "Very low overhead, only measures latency"
 
-runner := PBTRunner new 
+runner := UmeRunner new 
     evaluator: evaluator;
     ...
 ```
