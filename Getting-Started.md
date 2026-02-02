@@ -6,8 +6,8 @@ Load Ume into Pharo:
 
 ```Smalltalk
 Metacello new
-    baseline: 'PBT';
-    repository: 'github://FedeLoch/PBT:main';
+    baseline: 'Ume';
+    repository: 'github://FedeLoch/Ume:main';
     onConflictUseIncoming;
     load.
 ```
@@ -25,21 +25,21 @@ A Ume test requires:
 ```Smalltalk
 range := SmallInteger minVal to: SmallInteger maxVal.
 
-receiver := PBTObjectConstraint new
-    generator: (PBTGenerator oneOf: range).
+receiver := UmeObjectConstraint new
+    generator: (UmeGenerator oneOf: range).
 
 argumentConstraints := {
-    PBTObjectConstraint new generator: (PBTGenerator oneOf: range)
+    UmeObjectConstraint new generator: (UmeGenerator oneOf: range)
 }.
 
 assert := [ :n :args :result | args first + n = result ].
 
-schema := PBTSchema new
+schema := UmeSchema new
     receiverConstraint: receiver;
     argumentConstraints: argumentConstraints;
     assert: assert.
 
-PBTRunner test: SmallInteger >> #+ from: schema.
+UmeRunner test: SmallInteger >> #+ from: schema.
 ```
 
 ### Generating Tests
@@ -48,15 +48,15 @@ You can run by:
 
 - Fixed number of tests
 ```Smalltalk
-PBTRunner test: method from: schema times: 500.
+UmeRunner test: method from: schema times: 500.
 ```
 
 - Fixed duration
 ```Smalltalk
-PBTRunner test: method from: schema for: 3 seconds.
+UmeRunner test: method from: schema for: 3 seconds.
 ```
 
 - Coverage tolerance
 ```Smalltalk
-PBTRunner test: method from: schema withCoverageTolerance: 0.90.
+UmeRunner test: method from: schema withCoverageTolerance: 0.90.
 ```
