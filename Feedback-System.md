@@ -15,7 +15,7 @@ The system is centered around the **`UmeFeedbackEvaluator`**, which acts as a gl
 
 ---
 
-## 📊 The Table System
+## The Table System
 
 The fuzzer maintains internal **Scoreboards** (Dictionaries) for different metrics. When a test case runs, the evaluator checks if it "conquered" any key in the table.
 
