@@ -21,12 +21,12 @@ This wiki covers:
 
 ```smalltalk
 Metacello new
-    baseline: 'PBT';
-    repository: 'github://FedeLoch/PBT:main';
+    baseline: 'Ume';
+    repository: 'github://FedeLoch/Ume:main';
     onConflictUseIncoming;
     load.
 
-PBTRunner test: SmallInteger >> #+ from: schema
+UmeRunner test: SmallInteger >> #+ from: schema
 ```
 
 See [[Getting Started]] for a complete introduction.
