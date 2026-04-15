@@ -67,64 +67,43 @@ runner run
 
 ---
 
-## Example 3: Regex Grammar Exploration
-
-Uses `UmeTreeGrammarMutator` and `UmeCorpusWithMutationsGenerator` to find structurally valid regexes that might cause catastrophic backtracking or high execution time.
-
-```smalltalk
-"Define the grammar-based mutator."
-mutator := UmeTreeGrammarMutator from: GncRegexGrammar new.
-mutator maxInputSize: 50.
-
-"Corpus-based generator starts with a seed and evolves it."
-generator := UmeCorpusWithMutationsGenerator new
-    seedGenerator: (UmeGenerator always: 'a*b+');
-    mutators: { mutator };
-    mutationsPerIteration: 3.
-
-receiverConstraint := UmeObjectConstraint new 
-    generator: generator;
-    unwrap: [ :case | case asString ].
-
-schema := UmeSchema new 
-    receiverConstraint: receiverConstraint;
-    assert: [ :rx :args :res | true ]. "Exploring performance, not correctness."
-
-runner := UmeRunner test: RxMatcher >> #matches: from: schema for: 5 minutes.
-runner guidedByMethodsCalls. "Optimize discovery of complex path.s"
-result := runner run.
-```
-
----
-
-## Example 4: NeoJSON Performance Sanity
+## Example 3: NeoJSON Performance Sanity
 
 Testing `NeoJSONReader` with complex structural mutations to ensure parser stability.
 
 ```smalltalk
-mutator := UmeTreeGrammarMutator from: JSONGrammar new.
+"Define the grammar-based mutator."
+mutator := UmeGrammarLiteralsMutator from: JSONGrammar new.
+mutator maxInputSize: 50.
 
-generator := UmeCorpusWithMutationsGenerator new
-    seedGenerator: (UmeGenerator always: '{"key": [1,2,3]}');
-    mutators: { mutator };
-    mutationsPerIteration: 5.
+"Corpus-based generator starts with a seed and evolves it."
+generator := UmeCorpusGenerator new
+		  seeds: { '{"n":true,"n":true,"x":6}' };
+		  mutationsPerIteration: 100;
+		  mutators: { mutator };
+		  heuristic: UmePickBestElementDifferenceHeuristic new.
+
+receiverConstraint := UmeObjectConstraint new
+	generator: (UmeConstantGenerator new value: NeoJSONReader).
+	
+argumentConstraints := {
+	UmeObjectConstraint new generator: generator
+}.
 
 schema := UmeSchema new
-    receiverConstraint: (UmeObjectConstraint new generator: (UmeGenerator always: NeoJSONReader));
-    argumentConstraints: { UmeObjectConstraint new generator: generator };
-    assert: [ :reader :args :res | 
-        "Round-trip check"
-        (NeoJSONWriter toString: res) = args first 
-    ].
+	receiverConstraint: receiverConstraint;
+	argumentConstraints: argumentConstraints;
+	score: [ :re :inputs :res | 1 ];
+	assert: [ :regex :input :result | true ].
 
 runner := UmeRunner test: NeoJSONReader class >> #fromString: from: schema for: 2 minutes.
-runner guidedByBytecodes.
+runner guidedByMethodsCalls. "Optimize discovery of complex path.s"
 runner run.
 ```
 
 ---
 
-## Example 5: Regression Testing with `UmeUnitTest`
+## Example 4: Regression Testing with `UmeUnitTest`
 
 Ume can automatically install discovered "top cases" as standard Pharo unit tests.
 
