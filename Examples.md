@@ -10,10 +10,10 @@ The baseline for property-based testing. We check that adding two integers is co
 
 ```smalltalk
 receiver := UmeObjectConstraint new 
-    generator: (UmeGenerator oneOf: (1 to: 100)).
+    generator: (UmeGenerator oneOf: (SmallInteger minVal to: SmallInteger maxVal)).
 
 argumentConstraints := { 
-    UmeObjectConstraint new generator: (UmeGenerator oneOf: (1 to: 100)) 
+    UmeObjectConstraint new generator: (UmeGenerator oneOf: (SmallInteger minVal to: SmallInteger maxVal)) 
 }.
 
 assert := [ :a :args :result | result = (a + args first) ].
@@ -23,7 +23,11 @@ schema := UmeSchema new
     argumentConstraints: argumentConstraints;
     assert: assert.
 
-UmeRunner test: SmallInteger >> #+ from: schema times: 5000.
+runner := UmeRunner test: SmallInteger >> #+ from: schema times: 10000.
+
+runner guidedByExecutionTime.
+
+runner run
 ```
 
 ---
@@ -33,10 +37,10 @@ UmeRunner test: SmallInteger >> #+ from: schema times: 5000.
 Demonstrates how to generate complex objects (an `OrderedCollection`) and populate them with items.
 
 ```smalltalk
-collGen := UmeObjectGenerator onceInstance: [ :instance :props |
-    20 timesRepeat: [ instance add: (props at: 'item') gen ].
-    instance 
-] of: OrderedCollection.
+collGen := UmeGenerator onceInstance: [ :instance :props |
+	(Random new nextIntegerBetween: 1 and: 100) timesRepeat: [
+		instance add: (props at: 'item') gen
+	] . instance ] of: OrderedCollection.
 
 receiver := UmeObjectConstraint new
     objectClass: OrderedCollection;
@@ -54,7 +58,11 @@ schema := UmeSchema new
     receiverConstraint: receiver; 
     assert: assert.
 
-UmeRunner test: OrderedCollection >> #sort from: schema for: 3 seconds.
+UmeRunner test: SequenceableCollection >> #sort from: schema for: 42 seconds.
+
+runner guidedByExecutionTime.
+
+runner run
 ```
 
 ---
