@@ -19,6 +19,7 @@ A Ume test requires:
 - A list of argument constraints
 - An assert block checking the property
 - A schema combining the above
+- The method to test
 
 ## Minimal Example
 
@@ -32,14 +33,17 @@ argumentConstraints := {
     UmeObjectConstraint new generator: (UmeGenerator oneOf: range)
 }.
 
-assert := [ :n :args :result | args first + n = result ].
+property := [ :n :args :result | args first + n = result ].
 
 schema := UmeSchema new
     receiverConstraint: receiver;
     argumentConstraints: argumentConstraints;
-    assert: assert.
+    property: property;
+    method: SmallInteger >> #+.
 
-UmeRunner test: SmallInteger >> #+ from: schema.
+runner:= UmeRunner test: schema.
+
+runner run.
 ```
 
 ### Generating Tests
@@ -48,15 +52,18 @@ You can run by:
 
 - Fixed number of tests
 ```Smalltalk
-UmeRunner test: method from: schema times: 500.
+runner := UmeRunner test: schema times: 500.
+runner run.
 ```
 
 - Fixed duration
 ```Smalltalk
-UmeRunner test: method from: schema for: 3 seconds.
+runner := UmeRunner test: schema for: 3 seconds.
+runner run.
 ```
 
 - Coverage tolerance
 ```Smalltalk
-UmeRunner test: method from: schema withCoverageTolerance: 0.90.
+runner := UmeRunner test: schema withCoverageTolerance: 0.90.
+runner run.
 ```
