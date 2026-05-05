@@ -16,14 +16,15 @@ argumentConstraints := {
     UmeObjectConstraint new generator: (UmeGenerator oneOf: (SmallInteger minVal to: SmallInteger maxVal)) 
 }.
 
-assert := [ :a :args :result | result = (a + args first) ].
+property := [ :a :args :result | result = (a + args first) ].
 
-schema := UmeSchema new
-    receiverConstraint: receiver;
-    argumentConstraints: argumentConstraints;
-    assert: assert.
+schema := UmeSchema
+    receiver: receiver
+    method: SmallInteger >> #+
+    arguments: argumentConstraints
+    property: property.
 
-runner := UmeRunner test: SmallInteger >> #+ from: schema times: 10000.
+runner := UmeRunner test: schema times: 10000.
 
 runner guidedByExecutionTime.
 
@@ -50,15 +51,16 @@ receiver := UmeObjectConstraint new
     }.
 
 "Property: Result is sorted, and size remains the same"
-assert := [ :coll :args :res | 
+property := [ :coll :args :res | 
     res isSorted & (res size = coll size) 
 ].
 
 schema := UmeSchema new 
     receiverConstraint: receiver; 
-    assert: assert.
+    property: property;
+    method: SequenceableCollection >> [#sort](https://github.com/FedeLoch/Ume/wiki/Examples/_edit#sort).
 
-UmeRunner test: SequenceableCollection >> #sort from: schema for: 42 seconds.
+UmeRunner test: schema for: 42 seconds.
 
 runner guidedByExecutionTime.
 
@@ -90,13 +92,14 @@ argumentConstraints := {
 	UmeObjectConstraint new generator: generator
 }.
 
-schema := UmeSchema new
+schema := UmeSchema new 
 	receiverConstraint: receiverConstraint;
+	method: NeoJSONReader class >> #fromString:;
 	argumentConstraints: argumentConstraints;
-	score: [ :re :inputs :res | 1 ];
-	assert: [ :regex :input :result | true ].
+	property: [ :regex :input :result | true ];
+	score: [ :re :inputs :res | 1 ].
 
-runner := UmeRunner test: NeoJSONReader class >> #fromString: from: schema for: 2 minutes.
+runner := UmeRunner test: schema for: 2 minutes.
 runner guidedByMethodsCalls. "Optimize discovery of complex path.s"
 runner run.
 ```
