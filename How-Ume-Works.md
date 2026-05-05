@@ -20,11 +20,14 @@ Ume explores a space of generated inputs to find violations of properties, perfo
 
 - Argument Constraints: Array of constraint generators, one per argument.
 
-- Assert Block: The Assertion block will be used to verify if a generated Ume case passes the properties.
+- Method: The method to test. 
 
+- Property : The Property will be used to verify if a generated Ume case passes the properties.
+A property can be a block:
 ```smalltalk
 [:receiver :arguments :result | ... ]
 ```
+or a UmeProperty object. 
 
 ## Ume Runner Feedback-Guided metric
 
@@ -37,4 +40,13 @@ schema := UmeSchema new
     receiverConstraint: receiver;
     argumentConstraints: argumentConstraints;
     assert: assert;
+    method: method.
+```
+You can also use a static definition: 
+```Smalltalk
+schema := UmeSchema
+    receiver: receiver;
+    method: method
+    argument: argumentConstraints;
+    property: property;
 ```
